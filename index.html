@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>MARY'S COLLECTIONS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+<div class="topBar">
+<div class="userBox"><img src="mm1.jpg" class="logo" alt="MARY"><div><b id="greetName">MARY'S COLLECTIONS</b><small id="memberWelcome">Fashion • Bags • Shoes • Dress</small></div></div>
+<div class="topIcons">
+<button type="button" onclick="showCart()" aria-label="Cart">🛒<i id="cartCount" class="cartCount">0</i></button>
+<button type="button" onclick="logout()" id="logoutBtnTop" style="display:none">🚪<small>LOGOUT</small></button>
+</div>
+</div>
+
+<main>
+<section id="landing" class="page active">
+<div class="hero"><img src="mm1.jpg" class="bgImg"><div class="heroText"><img src="mm1.jpg" class="heroLogo"><h1>MARY'S</h1><p>COLLECTIONS • Latest Fashion</p><button class="btnGold" type="button" onclick="requireLogin()">🛍️ SHOP NOW</button></div></div>
+
+<div class="card"><h3>🛍️ START SHOPPING</h3><p class="muted"></p>
+<div class="catPhotoGrid" id="catPhotoGrid"><p>Loading latest items...</p></div></div>
+
+<div class="card"><h3>👤 LOGIN</h3>
+<input id="loginEmail" placeholder="📧 Email *" autocomplete="email"><input id="loginPass" type="password" placeholder="🔑 Password *" autocomplete="current-password">
+<button class="btnGold full" type="button" onclick="customerLogin()">➡️ ENTER</button>
+<div class="authRow"><button class="btnLight" type="button" onclick="showCreateAccount()">✨ CREATE ACCOUNT</button><button class="btnLight" type="button" onclick="showForgot()">🔑 FORGOT PASSWORD</button></div>
+<div id="authBox"></div></div>
+
+<div class="card"><h3>⭐ LATEST Executive Collection</h3><div id="landingLatest" class="gridAuto"><p>Loading latest...</p></div></div>
+</section>
+
+<section id="mainApp" class="page">
+<div class="navTabs">
+<button type="button" class="on" onclick="goMain('home')">🏠 HOME</button>
+<button type="button" onclick="goMain('about')">ℹ️ ABOUT US</button>
+<button type="button" onclick="goMain('advertInfo')">📢 ADVERT PLACEMENT</button>
+<button type="button" onclick="goMain('collection')">👗 EXECUTIVES COLLECTION</button>
+<button type="button" onclick="goMain('track')">📦 TRACK ORDER</button>
+<button type="button" onclick="goMain('ceoLogin')">👑 CEO</button>
+</div>
+<div id="mainContent"></div>
+</section>
+
+<section id="ceoLoginPage" class="page">
+<button class="btnLight" type="button" onclick="go('landing')">⬅️ BACK</button>
+<div class="card" id="ceoStep1"><h2>👑 CEO - LOGIN</h2><input id="ceoName" placeholder="👤 NAME *"><button class="btnGold full" type="button" onclick="ceoStep2()">➡️ ENTER</button></div>
+<div class="card" id="ceoStep2" style="display:none"><h2>🔐 CEO VERIFY</h2><p id="ceoNameShow"></p><input id="ceoCode" placeholder="🔢 VERIFY CODE"><input id="ceoPass" type="password" placeholder="🔑 PASSWORD"><button class="btnGold full" type="button" onclick="ceoLogin()">➡️ ENTER CEO PORTAL</button></div>
+<div id="ceoDash"></div>
+</section>
+
+<section id="dynamic" class="page"><div id="dynamicBox"></div><button class="btnLight" type="button" onclick="goBack()">⬅️ BACK</button></section>
+</main>
+
+<div class="bottomNav">
+<button type="button" onclick="go('landing')"><span>🏠</span>Shop</button>
+<button type="button" onclick="goMain('home')"><span>🏠</span>Home</button>
+<button type="button" onclick="showCart()"><span>🛒</span>Cart</button>
+<button type="button" onclick="goMain('track')"><span>📦</span>Track</button>
+</div>
+</div>
+
+<div id="viewer" onclick="closeViewer()"><img id="viewerImg" src=""><p>Tap screen to go back</p></div>
+<div id="cartDrawer"><div class="cartInner"><h3>🛒 YOUR CART <button type="button" onclick="closeCart()" style="float:right">✖️</button></h3><div id="cartItems"></div><div id="cartTotalBox"></div></div></div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
